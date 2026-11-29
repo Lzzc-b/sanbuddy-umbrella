@@ -115,6 +115,8 @@
 | --- | --- |
 | [`plans/product-plan-v4.1-student.md`](plans/product-plan-v4.1-student.md) | 完整产品方案（学生项目版） |
 | [`plans/implementation-guide.md`](plans/implementation-guide.md) | 执行手册（含 Cloudflare Pages / PWA） |
+| [`plans/peer-trial-notes.md`](plans/peer-trial-notes.md) | 同伴试跑记录（脱敏） |
+| [`plans/dual-approach-notes.md`](plans/dual-approach-notes.md) | 双方案分支对比与取舍（选留页内横幅，废弃底部弹层合并） |
 | [`plans/hardware-design-input-v1.md`](plans/hardware-design-input-v1.md) | 远期一体式伞柄的工程设计输入与测试计划；尚无施工图或样机 |
 | [`AGENTS.md`](AGENTS.md) | 协作者 / AI 仓库约定 |
 | [`LICENSE`](LICENSE) | MIT |

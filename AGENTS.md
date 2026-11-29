@@ -17,6 +17,8 @@
 | `README.md` | 产品概览、快速开始、验收约定、体验入口 |
 | `plans/product-plan-v4.1-student.md` | 学生版产品方案 |
 | `plans/implementation-guide.md` | 分阶段执行手册 |
+| `plans/peer-trial-notes.md` | 同伴试跑记录（脱敏） |
+| `plans/dual-approach-notes.md` | 双方案分支对比与取舍 |
 | `plans/hardware-design-input-v1.md` | 远期一体式伞柄工程设计输入，尚无施工图或样机 |
 | `prototype/` | 静态 H5 + PWA；入口 `index.html` → V4 原型 |
 | `LICENSE` | MIT |
