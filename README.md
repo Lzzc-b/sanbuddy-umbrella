@@ -133,7 +133,7 @@
 - [x] 在线 Pages 可打开主流程
 - [x] 文案标明模拟数据 / 非实时定位边界
 - [x] PWA 可添加到手机主屏幕
-- [ ] 同伴试跑反馈已记录（脱敏后入库）
+- [x] 同伴试跑反馈已记录（脱敏后入库，见 [`plans/peer-trial-notes.md`](plans/peer-trial-notes.md)）
 
 ### 体验入口
 
