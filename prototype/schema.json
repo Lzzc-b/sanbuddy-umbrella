@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sanbuddy-umbrella.pages.dev/schema.json",
+  "title": "SanBuddyDemoExport",
+  "description": "伞伴 H5 原型导出 / 页面共用状态的最小字段约定。本学期仅模拟数据，无真实设备上报。改原型状态或导出结构时必须遵守本文件；禁止自创 realtimeKm、gpsLive 等字段。",
+  "type": "object",
+  "required": ["product", "exportedAt", "demo", "umbrella"],
+  "additionalProperties": false,
+  "properties": {
+    "product": {
+      "type": "string",
+      "const": "伞伴概念原型"
+    },
+    "exportedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "导出时间（ISO 8601）"
+    },
+    "demo": {
+      "type": "boolean",
+      "const": true,
+      "description": "必须为 true：表示全部为演示/模拟数据"
+    },
+    "umbrella": {
+      "type": "object",
+      "required": ["name", "type", "battery", "batteryType", "lastSeen", "lastConnectedAt"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "伞的展示名"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["manual", "semi"],
+          "description": "manual=手动版；semi=半自动版（与原型 select#umbrellaType 一致）"
+        },
+        "battery": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "模拟 CR2032 电量百分比，非实测续航"
+        },
+        "batteryType": {
+          "type": "string",
+          "const": "CR2032"
+        },
+        "lastSeen": {
+          "type": "string",
+          "description": "断连时的手机位置文案；不是伞的实时 GPS，禁止写成「定位 X 公里」"
+        },
+        "lastConnectedAt": {
+          "type": "string",
+          "description": "最后一次蓝牙连接时间的展示文案（可为演示时间）"
+        }
+      }
+    },
+    "places": {
+      "type": "object",
+      "description": "常驻点学习数据；清除学习后可为 {}",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["name", "detail", "icon", "quiet"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "detail": { "type": "string" },
+          "icon": { "type": "string" },
+          "quiet": { "type": "string", "description": "该点的免打扰或学习状态说明" }
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "description": "提醒开关等 UI 状态，键为控件 id，值为是否开启",
+      "additionalProperties": { "type": "boolean" }
+    }
+  }
+}

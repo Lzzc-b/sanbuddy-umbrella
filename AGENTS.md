@@ -21,6 +21,7 @@
 | `plans/dual-approach-notes.md` | 双方案分支对比与取舍 |
 | `plans/hardware-design-input-v1.md` | 远期一体式伞柄工程设计输入，尚无施工图或样机 |
 | `prototype/` | 静态 H5 + PWA；入口 `index.html` → V4 原型 |
+| `prototype/schema.json` | 导出 / 页面共用状态的最小字段约定；改状态须遵守 |
 | `LICENSE` | MIT |
 | `AGENTS.md` | 本约定 |
 
@@ -32,6 +33,7 @@
 - 原型交互与文案（保持「模拟数据 / 非实时定位」边界清晰）
 - PWA `manifest.json` 与图标（勿引入 Service Worker 离线缓存，除非方案明确要求）
 - README 体验链接、二维码说明、完成度勾选
+- 在遵守 [`prototype/schema.json`](prototype/schema.json) 的前提下调整导出字段说明或枚举
 
 ## 不要做
 
@@ -40,6 +42,7 @@
 - 不要预建空的 `tests/`、`miniprogram/` 等半成品目录
 - 不要无必要的 `git push --force`；回退用 `git revert`，保留历史
 - 不要把大体积未压缩原图、无关二进制塞进仓库
+- 不要自创与 Schema 冲突的字段（如 `realtimeKm`、`gpsLive`、实时追踪坐标）；改导出 JSON 结构时先改 Schema
 
 ## 怎么提交
 

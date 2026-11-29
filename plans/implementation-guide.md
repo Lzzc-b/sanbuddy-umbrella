@@ -106,6 +106,7 @@
 | 2-10 | **合并或选留一条**<br>合并到 `main`（或明确废弃分支并写原因）；保留讨论与 diff 可回看 | 取舍后的主线 | merge / close |
 | 2-11 | **系统约定（仓库契约）**<br>目录含义、模拟边界、Pages 输出=`prototype`、禁止事项写进 README / 本手册 | 约定文档 | `docs: 明确仓库约定` |
 | 2-12 | **落地 `AGENTS.md`**<br>给协作者/AI：结构、能改/不能改、如何提交、隐私脱敏；与真实目录一致 | 根目录 `AGENTS.md` | `docs: 添加 AGENTS.md` |
+| 2-12b | **最小字段约定（Schema）**<br>把导出 JSON / 页面共用状态钉成 [`prototype/schema.json`](../prototype/schema.json)；写明 `demo`、`battery`、`lastSeen` 等含义，禁止自创实时定位字段；`AGENTS.md` 要求改状态先遵守 Schema | `prototype/schema.json` | `docs: 添加原型字段 Schema` |
 | 2-13 | **个人贡献可核对**<br>用 `git log` / PR 列表能指出「哪些是你决策与验收、哪些是协助」；必要时在 README 写一小段贡献说明 | 可核对的贡献叙述 | `docs:`（如有） |
 | 2-14 | **无损交接验收**<br>换一台设备或请同学：**只凭 README + AGENTS.md**（不口头补充）独立打开 Pages/本地并完成验收勾选 | 交接记录一小节 | `docs: 交接验收记录` |
 
@@ -116,6 +117,7 @@
 - [ ] 分离提醒、寻物各成功 ≥1 次并有记录/照片；局限已写明  
 - [x] 两条特性分支 + 对比取舍文字 + 合并/废弃记录可查（见 [`dual-approach-notes.md`](dual-approach-notes.md)；选留 `trial/alert-banner`，废弃合并 `trial/alert-sheet`）  
 - [x] `AGENTS.md` 与仓库约定已落地  
+- [x] 最小字段约定已入库（[`../prototype/schema.json`](../prototype/schema.json)）  
 - [ ] 他人仅凭文档可打开并完成交接验收  
 
 ---

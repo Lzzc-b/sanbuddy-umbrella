@@ -118,6 +118,7 @@
 | [`plans/peer-trial-notes.md`](plans/peer-trial-notes.md) | 同伴试跑记录（脱敏） |
 | [`plans/dual-approach-notes.md`](plans/dual-approach-notes.md) | 双方案分支对比与取舍（选留页内横幅，废弃底部弹层合并） |
 | [`plans/hardware-design-input-v1.md`](plans/hardware-design-input-v1.md) | 远期一体式伞柄的工程设计输入与测试计划；尚无施工图或样机 |
+| [`prototype/schema.json`](prototype/schema.json) | 原型导出 / 共用状态的最小字段约定（模拟数据；`lastSeen` ≠ 实时 GPS） |
 | [`AGENTS.md`](AGENTS.md) | 协作者 / AI 仓库约定 |
 | [`LICENSE`](LICENSE) | MIT |
 | [`prototype/sanbuddy-prototype-v4.html`](prototype/sanbuddy-prototype-v4.html) | 可交互原型（V4，本地双击或 Pages 打开） |
