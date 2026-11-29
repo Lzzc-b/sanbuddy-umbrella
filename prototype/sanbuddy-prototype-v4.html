@@ -1016,7 +1016,8 @@
       document.getElementById('simulateLeave').addEventListener('click', () => {
         const guard = canNotify('防丢');
         if (guard) { reminderState.history.push({ type: '防丢', action: 'silent', at: new Date().toISOString() }); showToast(guard); return; }
-        document.getElementById('dynamicAlertSlot').innerHTML = `<div class="dynamic-alert"><strong>${icon('alert')}你的伞可能还在公司</strong><p>检测到你已离开公司，而伞的蓝牙连接在 16:42 中断。现在返回还来得及。</p><div class="card-actions"><button class="primary-button" id="alertFind">启动声光寻伞</button><button class="secondary-button" id="alertDismiss">我已带好</button></div><div class="feedback-row"><button class="feedback-btn" data-alert-feedback="wrong">⚠️ 提醒不准</button><button class="feedback-btn" data-alert-feedback="mute">🔕 暂时静音</button></div></div>`;
+        // trial/alert-banner：页内横幅，不打断整页浏览
+        document.getElementById('dynamicAlertSlot').innerHTML = `<div class="dynamic-alert" data-trial="alert-banner"><strong>${icon('alert')}你的伞可能还在公司</strong><p>检测到你已离开公司，而伞的蓝牙连接在 16:42 中断。现在返回还来得及。</p><p style="margin-top:8px;opacity:.85">这是断连时的手机侧推断，不是伞的实时定位。</p><div class="card-actions"><button class="primary-button" id="alertFind">启动声光寻伞</button><button class="secondary-button" id="alertDismiss">我已带好</button></div><div class="feedback-row"><button class="feedback-btn" data-alert-feedback="wrong">⚠️ 提醒不准</button><button class="feedback-btn" data-alert-feedback="mute">🔕 暂时静音</button></div></div>`;
         document.getElementById('alertFind').addEventListener('click', () => { setUmbrellaSeeking(true); showToast(batteryLevel < 5 ? '电量不足，声光寻伞暂停' : '已启动寻伞演示'); });
         document.getElementById('alertDismiss').addEventListener('click', event => {
           event.target.closest('.dynamic-alert').remove();
@@ -1024,7 +1025,7 @@
           showToast('已记录：伞已带好，本次提醒已关闭');
         });
         document.querySelectorAll('[data-alert-feedback]').forEach(button => button.addEventListener('click', () => { const action = button.dataset.alertFeedback; feedbackReminder('防丢', action); button.closest('.dynamic-alert').remove(); showToast(action === 'wrong' ? '位置不准：此类提醒暂停 24 小时' : '此类提醒已静音 2 小时'); }));
-        showToast('已生成一次主动防丢提醒演示');
+        showToast('已生成页内横幅提醒（方案 A）');
       });
 
       function copyText(text) {
