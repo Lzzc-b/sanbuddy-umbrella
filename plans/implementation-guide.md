@@ -118,7 +118,7 @@
 - [x] 两条特性分支 + 对比取舍文字 + 合并/废弃记录可查（见 [`dual-approach-notes.md`](dual-approach-notes.md)；选留 `trial/alert-banner`，废弃合并 `trial/alert-sheet`）  
 - [x] `AGENTS.md` 与仓库约定已落地  
 - [x] 最小字段约定已入库（[`../prototype/schema.json`](../prototype/schema.json)）  
-- [ ] 他人仅凭文档可打开并完成交接验收  
+- [x] 他人仅凭文档可打开并完成交接验收（见 [`peer-trial-notes.md`](peer-trial-notes.md)）  
 
 ---
 
