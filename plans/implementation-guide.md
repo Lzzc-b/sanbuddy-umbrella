@@ -165,10 +165,14 @@ sanbuddy-umbrella/
 ├── plans/
 │   ├── product-plan-v4.1-student.md
 │   ├── implementation-guide.md
+│   ├── peer-trial-notes.md
+│   ├── dual-approach-notes.md
+│   ├── hardware-design-input-v1.md
 │   └── ai-collab-review.md          # 有内容再提交
 └── prototype/
     ├── index.html
     ├── sanbuddy-prototype-v4.html
+    ├── schema.json                    # 导出/状态最小字段约定
     ├── manifest.json
     ├── qrcode-h5.png                  # H5 体验二维码（非小程序）
     └── icons/
