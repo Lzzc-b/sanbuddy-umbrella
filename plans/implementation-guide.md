@@ -114,7 +114,7 @@
 ### 3.3 阶段二完成标志
 
 - [ ] 分离提醒、寻物各成功 ≥1 次并有记录/照片；局限已写明  
-- [ ] 两条特性分支 + 对比取舍文字 + 合并/废弃记录可查  
+- [x] 两条特性分支 + 对比取舍文字 + 合并/废弃记录可查（见 [`dual-approach-notes.md`](dual-approach-notes.md)；选留 `trial/alert-banner`，废弃合并 `trial/alert-sheet`）  
 - [x] `AGENTS.md` 与仓库约定已落地  
 - [ ] 他人仅凭文档可打开并完成交接验收  
 
