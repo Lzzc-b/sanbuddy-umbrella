@@ -200,7 +200,7 @@
     .insight-card > .icon { color: #5c7c45; margin-top: 1px; }
     .insight-card strong { font-size: 12px; display: block; margin-bottom: 4px; }
     .insight-card p { margin: 0; color: #687660; font-size: 10px; line-height: 1.6; }
-    .bottom-nav { position: absolute; z-index: 15; bottom: 0; left: 0; right: 0; height: 68px; padding: 8px 13px 10px; display: grid; grid-template-columns: repeat(4, 1fr); background: rgba(255,255,255,.96); border-top: 1px solid var(--line); backdrop-filter: blur(14px); }
+    .bottom-nav { position: absolute; z-index: 15; bottom: 0; left: 0; right: 0; height: 68px; padding: 8px 13px 10px; display: grid; grid-template-columns: repeat(5, 1fr); background: rgba(255,255,255,.96); border-top: 1px solid var(--line); backdrop-filter: blur(14px); }
     .nav-item { border: 0; background: none; color: #8a968f; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 9px; cursor: pointer; border-radius: 13px; }
     .nav-item .icon { width: 20px; height: 20px; }
     .nav-item.active { color: var(--green); font-weight: 800; background: #f0f5ea; }
@@ -681,6 +681,14 @@
             <button class="secondary-button demo-button" id="simulateLeave" style="margin-top:9px">模拟「人离开，伞还在公司」</button>
           </section>
 
+          <section class="screen" data-screen="debug" hidden>
+            <div class="app-header"><div><h2>硬件调试</h2><p>本地模拟，不连接真实设备</p></div></div>
+            <div class="card" style="margin:0 16px 12px;padding:16px"><strong>BLE 连接状态</strong><p id="debugBleState">未连接</p><button class="primary-button" id="debugBleToggle">模拟连接</button></div>
+            <div class="card" style="margin:0 16px 12px;padding:16px"><strong>分离提醒</strong><p>模拟手机离开标签 25m</p><button class="primary-button" id="debugSeparation">触发分离提醒</button><p id="debugSeparationResult"></p></div>
+            <div class="card" style="margin:0 16px 12px;padding:16px"><strong>声光寻伞</strong><p id="debugSeekState">未启动</p><button class="primary-button" id="debugSeek">启动模拟寻伞</button></div>
+            <div class="card" style="margin:0 16px 12px;padding:16px"><strong>电量模拟</strong><input id="debugBattery" type="range" min="0" max="100" value="82"><span id="debugBatteryValue">82%</span><p id="debugBatteryState">电量充足，安静运行</p></div>
+            <p style="padding:0 16px 24px;text-align:center;font-size:11px;color:var(--muted)">所有状态均为本地模拟，不连接真实蓝牙、NFC 或电池硬件。</p>
+          </section>
           <section class="screen" data-screen="profile" hidden>
             <div class="app-header"><div><h2>设备与隐私</h2><p>你始终拥有数据的控制权</p></div><svg class="icon" style="color:#75857b"><use href="#i-settings"/></svg></div>
             
@@ -733,6 +741,7 @@
           <button class="nav-item" data-nav="location"><svg class="icon"><use href="#i-pin"/></svg>位置</button>
           <button class="nav-item" data-nav="reminders"><svg class="icon"><use href="#i-bell"/></svg>提醒</button>
           <button class="nav-item" data-nav="profile"><svg class="icon"><use href="#i-user"/></svg>我的</button>
+          <button class="nav-item" data-nav="debug" aria-label="硬件调试"><svg class="icon"><use href="#i-activity"/></svg><span>调试</span></button>
         </nav>
         <div class="sheet-backdrop" id="sheetBackdrop" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="操作面板"></div></div>
         <div class="toast" id="toast" role="status" aria-live="polite"></div>
