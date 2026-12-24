@@ -1376,6 +1376,12 @@
 
       // 首页只显示当前状态，避免主动轮播和自动弹出提示。
     })();
+      const debug = { connected: false, seeking: false, timer: null };
+      const debugState = (id, text) => { const e = document.getElementById(id); if (e) e.textContent = text; };
+      document.getElementById('debugBleToggle').addEventListener('click', e => { debug.connected=!debug.connected; e.textContent=debug.connected?'模拟断连':'模拟连接'; debugState('debugBleState',debug.connected?'已连接（模拟）':'未连接'); showToast(debug.connected?'模拟 BLE 已连接':'模拟 BLE 已断连'); });
+      document.getElementById('debugSeparation').addEventListener('click', () => { debugState('debugSeparationResult','已触发模拟分离提醒（25m）'); document.getElementById('simulateLeave').click(); });
+      document.getElementById('debugSeek').addEventListener('click', e => { debug.seeking=!debug.seeking; e.textContent=debug.seeking?'停止模拟寻伞':'启动模拟寻伞'; debugState('debugSeekState',debug.seeking?'声光模拟运行中（20 秒自动停止）':'已停止'); if(debug.timer)clearTimeout(debug.timer); if(debug.seeking)debug.timer=setTimeout(()=>{debug.seeking=false;e.click()},20000); });
+      document.getElementById('debugBattery').addEventListener('input', e => { const v=Number(e.target.value); debugState('debugBatteryValue',v+'%'); debugState('debugBatteryState',v===0?'电池耗尽：模拟 BLE、蜂鸣和 LED 不可用':v<5?'低于 5%：模拟声光暂停':v<15?'低电量：降低模拟频率':'电量充足，安静运行'); });
   </script>
 </body>
 </html>
