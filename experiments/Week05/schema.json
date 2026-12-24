@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "required": [
+    "umbrella"
+  ],
+  "properties": {
+    "umbrella": {
+      "type": "object",
+      "required": [
+        "battery"
+      ],
+      "properties": {
+        "battery": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    }
+  }
+}
