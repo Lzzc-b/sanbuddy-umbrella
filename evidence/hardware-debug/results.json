@@ -1,0 +1,15 @@
+{
+  "browser": "Chrome",
+  "viewport": "430x920",
+  "tests": 6,
+  "passed": 6,
+  "failed": 0,
+  "checks": [
+    "panel visible",
+    "BLE connected",
+    "separation 25m",
+    "seek start/stop",
+    "battery 3%",
+    "battery 0%"
+  ]
+}
