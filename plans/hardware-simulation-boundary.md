@@ -30,3 +30,5 @@
 - evidence/hardware-debug/
 - evidence/e2e/
 - prototype/schema.json
+
+模拟电量百分比是预设输入，不代表真实电池测量值或续航结果。
